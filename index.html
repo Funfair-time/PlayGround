@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#100d18" />
+<title>Jahrmarkt-Champion · Boxautomat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--gold:#ffcf61;--red:#fc4d45;--ink:#f7f2e9;--muted:#a9a0a5;--panel:rgba(20,16,24,.82)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100d18;color:var(--ink);font-family:'DM Sans',sans-serif}canvas{display:block;position:fixed;inset:0;outline:none}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(6,5,12,.52) 100%),linear-gradient(0deg,rgba(8,6,12,.56),transparent 30%,rgba(8,6,12,.2));z-index:1}.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.ui{position:fixed;z-index:3;inset:0;pointer-events:none}.topbar{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:12px}.brand-icon{width:37px;height:37px;border:1px solid rgba(255,207,97,.65);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:20px;background:rgba(29,21,28,.76);box-shadow:0 0 24px #ffb52626}.brand{font-size:11px;letter-spacing:2.1px;font-weight:800;text-transform:uppercase}.brand small{display:block;color:#a89c9a;font-size:9px;letter-spacing:2.5px;margin-top:3px}.round-pill{position:absolute;top:27px;right:30px;border:1px solid #ffffff25;background:#17121ab8;border-radius:20px;padding:9px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#d9d0ce}.round-pill i{display:inline-block;width:6px;height:6px;border-radius:9px;background:#a5ef89;box-shadow:0 0 10px #a5ef89;margin-right:8px;vertical-align:1px}
+.hero{position:absolute;left:50%;top:9.2%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 3px 25px #07050bcc}.eyebrow{font-size:10px;font-weight:800;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,5.1vw,68px);line-height:.9;letter-spacing:1px;margin:6px 0 5px;text-transform:uppercase;font-weight:900}.hero h1 span{color:var(--gold)}.hero p{margin:0;color:#d2c8c4;font-size:12px;letter-spacing:.3px}
+.score-card{position:absolute;top:23%;left:30px;width:185px;border-left:2px solid var(--gold);padding:4px 0 4px 15px;text-shadow:0 2px 15px #000}.label{font-size:9px;letter-spacing:2px;color:#b8adb0;font-weight:800;text-transform:uppercase}.big-score{font-family:'Barlow Condensed',sans-serif;font-size:60px;font-weight:900;line-height:1.04;letter-spacing:1px;color:#fff}.big-score span{font-size:21px;color:#958991}.personal{margin-top:7px;font-size:11px;color:#b4a9ad}.personal strong{color:var(--gold);font-size:13px;margin-left:4px}
+.hud-right{position:absolute;right:30px;top:35%;width:166px;text-align:right}.hud-right .metric{margin-bottom:20px}.metric b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:28px;line-height:1;color:white}.metric span{display:block;font-size:9px;letter-spacing:1.8px;color:#b9afb2;margin-top:5px;font-weight:700}.shots{display:flex;justify-content:flex-end;gap:5px;margin-top:10px}.shots i{width:20px;height:4px;background:#514951;border-radius:5px}.shots i.used{background:var(--gold);box-shadow:0 0 9px #ffcf6180}
+.bottom{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(590px,calc(100% - 32px));text-align:center;pointer-events:auto}.instructions{color:#d7cdd0;font-size:11px;letter-spacing:.3px;margin-bottom:12px}.instructions strong{color:#fff}.charge-wrap{height:5px;width:min(410px,85%);margin:0 auto 13px;background:#ffffff25;border-radius:9px;overflow:hidden;opacity:0;transition:opacity .2s}.charge-wrap.active{opacity:1}.charge-bar{height:100%;width:0;background:linear-gradient(90deg,#ff6655,#ffd267);box-shadow:0 0 13px #ffba44;transition:width .04s linear}.action-row{display:flex;justify-content:center;align-items:center;gap:12px}.punch-btn{min-width:220px;border:1px solid #ffe4a8;border-radius:7px;background:linear-gradient(180deg,#ffd779,#e7a731);color:#28170d;padding:13px 22px 12px;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;box-shadow:0 5px 22px #f4ad3f42,inset 0 1px #fff8;cursor:pointer;touch-action:none;user-select:none;transition:transform .13s,filter .13s;outline:none}.punch-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.punch-btn:active,.punch-btn.holding{transform:translateY(2px);filter:brightness(.93)}.punch-btn:disabled{filter:grayscale(.7);opacity:.5;cursor:default}.keyhint{font-size:9px;color:#c1b6bb;line-height:1.6;text-align:left}.key{display:inline-grid;place-items:center;border:1px solid #ffffff55;border-radius:4px;padding:2px 6px;color:#fff;font-size:9px;font-weight:800;margin-right:4px}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.8);font-family:'Barlow Condensed',sans-serif;font-size:clamp(45px,9vw,100px);font-weight:900;color:#ffdd7d;text-shadow:0 0 35px #ff9925;opacity:0;transition:.18s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.result{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(365px,calc(100% - 36px));padding:25px 26px;background:linear-gradient(145deg,rgba(34,26,34,.97),rgba(15,13,22,.96));border:1px solid #ffe0a04a;border-radius:12px;text-align:center;box-shadow:0 24px 80px #0009;pointer-events:auto;display:none}.result.show{display:block;animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translate(-50%,-47%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}.result .small{font-size:9px;letter-spacing:2.4px;color:var(--gold);font-weight:800}.result h2{font-family:'Barlow Condensed',sans-serif;font-size:36px;margin:7px 0 0;text-transform:uppercase}.result .final{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:var(--gold);line-height:1}.result p{margin:5px 0 17px;color:#c9bec2;font-size:11px;line-height:1.6}.result button{pointer-events:auto;border:0;border-radius:5px;padding:12px 22px;background:var(--gold);color:#24170d;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.sound{position:absolute;bottom:26px;right:28px;width:34px;height:34px;border:1px solid #ffffff30;background:#17121ab8;color:#eee;border-radius:50%;font-size:14px;cursor:pointer;pointer-events:auto}.formula{position:absolute;left:30px;bottom:33px;color:#b1a7aa;font-size:9px;letter-spacing:.5px;line-height:1.6}.formula strong{color:#ede2dd;font-weight:700}.mobile-note{display:none}
+@media(max-width:700px){.topbar{top:14px;left:14px;gap:8px}.brand-icon{width:32px;height:32px}.brand{font-size:9px}.brand small{font-size:7px}.round-pill{top:16px;right:13px;padding:7px 10px;font-size:8px}.hero{top:11.5%}.hero h1{font-size:clamp(34px,10vw,54px)}.hero p{font-size:10px}.eyebrow{font-size:8px;letter-spacing:3px}.score-card{left:15px;top:auto;bottom:160px;width:130px;padding-left:9px}.big-score{font-size:45px}.label{font-size:8px}.personal{font-size:9px}.personal strong{font-size:11px}.hud-right{right:15px;top:auto;bottom:163px;width:120px}.metric{margin-bottom:12px!important}.metric b{font-size:22px}.metric span{font-size:8px;letter-spacing:1px}.shots{margin-top:7px}.shots i{width:14px}.formula{display:none}.bottom{bottom:18px}.instructions{font-size:10px;margin-bottom:8px}.punch-btn{min-width:200px;padding:12px 16px;font-size:18px}.keyhint{display:none}.sound{bottom:20px;right:14px}.result{top:48%}.mobile-note{display:block}}
+@media(max-height:650px){.hero{top:6%}.hero h1{font-size:42px}.score-card{top:22%}.hud-right{top:30%}.bottom{bottom:10px}.hero p{display:none}}
+</style>
+</head>
+<body>
+<div class="vignette"></div><div class="grain"></div>
+<div class="ui">
+  <div class="topbar"><div class="brand-icon">✦</div><div class="brand">Jahrmarkt<span style="color:var(--gold)">.de</span><small>ARCADE · SEIT 1987</small></div></div>
+  <div class="round-pill"><i></i> DER BOXAUTOMAT</div>
+  <header class="hero"><div class="eyebrow">Die große Kirmes-Challenge</div><h1>Hau <span>drauf.</span></h1><p>Ein Schlag. Deine Kraft. Dein Rekord.</p></header>
+  <section class="score-card"><div class="label">Dein Schlag</div><div class="big-score" id="score">000<span> / 999</span></div><div class="personal">Persönlicher Rekord <strong id="best">000</strong></div></section>
+  <aside class="hud-right"><div class="metric"><b id="status">BEREIT</b><span id="statusLabel">MÜNZEN: 3 SCHLÄGE</span><div class="shots" id="shots"><i></i><i></i><i></i></div></div><div class="metric"><b id="powerRead">—</b><span>SCHLAGIMPULS · N·S</span></div></aside>
+  <div class="formula"><strong>KRAFTMESSUNG</strong> &nbsp;Impuls × Technik = Punkte<br>4,2 kg effektive Schlagmasse · Sensor-Score 0–999</div>
+  <div class="bottom"><div class="instructions" id="instruction"><strong>Halten</strong>, Kraft aufbauen – <strong>loslassen</strong>, wenn der Ring gold leuchtet.</div><div class="charge-wrap" id="chargeWrap"><div class="charge-bar" id="chargeBar"></div></div><div class="action-row"><button class="punch-btn" id="punch">Münze einwerfen</button><div class="keyhint"><span class="key">LEERTASTE</span><br>halten &amp; loslassen</div></div></div>
+  <div class="toast" id="toast">VOLLTREFFER!</div>
+  <div class="result" id="result"><div class="small">RUNDE BEENDET</div><h2 id="resultTitle">STARKER SCHLAG!</h2><div class="final" id="finalScore">000</div><p id="resultCopy">Dein Kirmes-Rekord wartet.</p><button id="again">Nochmal spielen</button></div>
+  <button class="sound" id="sound" aria-label="Ton umschalten">♫</button>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x100d18);scene.fog=new THREE.FogExp2(0x100d18,.045);
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,80);camera.position.set(0,2.55,10.8);camera.lookAt(0,2.45,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc5cfff,0x21121a,2.0));const key=new THREE.DirectionalLight(0xffd59a,4.2);key.position.set(-4,8,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-7;key.shadow.camera.right=7;key.shadow.camera.top=9;key.shadow.camera.bottom=-4;scene.add(key);
+const fill=new THREE.PointLight(0xff4260,28,12);fill.position.set(-3,4,0);scene.add(fill);const blue=new THREE.PointLight(0x4c79ff,21,10);blue.position.set(3,3,1);scene.add(blue);
+const mat=(color,rough=.45,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const dark=mat(0x171820,.32,.6),black=mat(0x090b10,.25,.5),red=mat(0x9d1821,.32,.27),redBright=mat(0xe43430,.27,.25),gold=mat(0xd79c3c,.24,.72),cream=mat(0xf0dfbb,.38,.12),rubber=mat(0x25232a,.75),steel=mat(0x788087,.24,.85);
+function box(parent,w,h,d,m,x,y,z,bevel=0){let mesh;if(bevel){const shape=new THREE.Shape();const r=bevel;shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);const geo=new THREE.ExtrudeGeometry(shape,{depth:d-bevel*2,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel});mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z-d/2+bevel);}
+else{mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z)}mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
+function cyl(parent,r1,r2,h,m,x,y,z,segments=32){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,r,m,x,y,z,scale=[1,1,1]){const o=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),m);o.position.set(x,y,z);o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function line(parent,a,b,r,m){const d=new THREE.Vector3().subVectors(b,a);const o=cyl(parent,r,r,d.length(),m,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2,12);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+function textTexture(text,options={}){const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.fillStyle=options.bg||'#180f17';x.fillRect(0,0,c.width,c.height);x.fillStyle=options.color||'#ffcb66';x.font=`900 ${options.size||135}px Impact, 'Arial Narrow', sans-serif`;x.textAlign='center';x.textBaseline='middle';x.shadowColor=options.color||'#ffb631';x.shadowBlur=22;x.fillText(text,512,134);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+// Carnival environment: dark striped tent, bulbs, distant attractions
+const floor=box(scene,200,.2,200,mat(0x17131b,.75),0,-.12,-6);floor.receiveShadow=true;
+const groundMat=mat(0x211823,.86);for(let i=-6;i<7;i++){const tile=box(scene,1.95,.018,1.95,groundMat,i*2,.0,2);tile.receiveShadow=true}
+// distant carnival glow and bokeh lanterns
+for(let i=0;i<34;i++){const a=i/34*Math.PI*2;const r=9+(i%3)*1.8;const x=Math.cos(a)*r,y=1.4+(i%5)*.8,z=-4+Math.sin(a)*r*.45;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055+(i%3)*.016,10,8),new THREE.MeshBasicMaterial({color:[0xff496a,0xffd477,0x60baff,0x9affd2][i%4]}));bulb.position.set(x,y,z);scene.add(bulb)}
+// overhead fair tent awning stripes
+const canopy=new THREE.Group();scene.add(canopy);canopy.position.set(0,6.45,-1.7);
+for(let i=0;i<9;i++){const stripe=box(canopy,.83,.09,6.7,i%2?redBright:cream,(i-4)*.83,0,-.6);stripe.rotation.z=(i-4)*-.018;}
+box(canopy,7.8,.13,.2,gold,0,-.12,2.55);
+// carnival string lights
+for(let i=0;i<15;i++){const x=-5.4+i*.77;const b=sphere(scene,.07,mat(i%2?0xffc64b:0xff6176,.2),x,5.92,-1.4);if(i%5===0){const l=new THREE.PointLight(i%2?0xffb83f:0xff435a,2.2,5);l.position.copy(b.position);scene.add(l)}}
+// Machine outer shell
+const machine=new THREE.Group();scene.add(machine);machine.position.set(0,0,.1);
+// side cast metal chassis and foot
+box(machine,3.54,.27,1.52,black,0,.23,0,.09);box(machine,3.35,.17,1.36,steel,0,.38,0,.06);box(machine,3.24,.13,1.28,black,0,.52,0,.04);
+box(machine,3.1,3.62,1.19,dark,0,2.55,-.03,.12);
+// bevel side panels
+box(machine,.22,3.65,1.25,red,-1.45,2.57,-.03,.08);box(machine,.22,3.65,1.25,red,1.45,2.57,-.03,.08);
+// front inset display recess
+box(machine,2.78,2.56,.12,black,0,2.95,.59,.08);box(machine,2.59,2.38,.035,mat(0x17151c,.34),0,2.96,.68,.045);
+// bright interior framing
+for(const x of [-1.25,1.25])box(machine,.045,2.27,.09,gold,x,2.94,.72,.02);
+for(const y of [1.83,4.05])box(machine,2.56,.045,.09,gold,0,y,.72,.02);
+// hood and marquee
+box(machine,3.5,.82,1.38,black,0,4.78,-.01,.12);box(machine,3.3,.57,.11,redBright,0,4.78,.7,.07);box(machine,3.12,.42,.045,black,0,4.78,.77,.03);
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(3,.35),new THREE.MeshBasicMaterial({map:textTexture('KRAFTPROBE',{color:'#ffcf69',size:150}),transparent:false}));sign.position.set(0,4.78,.802);machine.add(sign);
+// top crown trim
+box(machine,3.58,.11,1.44,gold,0,5.23,0,.04);box(machine,3.38,.09,1.35,redBright,0,5.31,0,.035);
+// side rivets and decals
+for(const side of [-1,1]){for(let j=0;j<7;j++){const v=sphere(machine,.035,gold,side*1.57,.82+j*.48,.59);v.scale.set(1,1,.4)}
+// stripes along side face
+for(let j=0;j<3;j++){const p=box(machine,.05,2.1,.025,j===1?gold:redBright,side*1.567,2.67,.61);p.rotation.z=side*.05}}
+// LED strips around interior
+const ledMats=[];for(let i=0;i<18;i++){const color=new THREE.Color().setHSL((i/18)*.9,.95,.6);const m=new THREE.MeshBasicMaterial({color});ledMats.push(m);const xx=-1.18+(i%9)*.295;const yy=i<9?4.12:1.76;const led=sphere(machine,.035,m,xx,yy,.77);led.scale.set(1,1,.4)}
+// hanging speed bag: top cap, chain, red leather bag
+const bagRig=new THREE.Group();machine.add(bagRig);bagRig.position.set(0,3.95,.47);
+line(bagRig,new THREE.Vector3(0,0,0),new THREE.Vector3(0,-.33,0),.035,steel);cyl(bagRig,.16,.13,.14,gold,0,-.37,0);cyl(bagRig,.16,.18,.13,black,0,-.49,0);
+const bag=sphere(bagRig,.34,redBright,0,-.91,0,[.72,1.4,.72]);
+// Leather seam arcs around bag
+for(let k=0;k<4;k++){const curve=new THREE.EllipseCurve(0,0,.27,.47,Math.PI*.2+k*Math.PI/2,Math.PI*.2+(k+1)*Math.PI/2,false,0);const pts=curve.getPoints(20).map(p=>new THREE.Vector3(p.x,-.91+p.y,0.22));const geo=new THREE.BufferGeometry().setFromPoints(pts);bagRig.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffa07a,transparent:true,opacity:.45}))) }
+// bag base ring
+cyl(bagRig,.225,.225,.07,black,0,-1.32,0);cyl(bagRig,.2,.2,.055,gold,0,-1.36,0);
+// Score display panel, seven-segment inspired digit texture
+const displayCanvas=document.createElement('canvas');displayCanvas.width=768;displayCanvas.height=256;const dc=displayCanvas.getContext('2d');function drawDisplay(n){dc.fillStyle='#080d11';dc.fillRect(0,0,768,256);dc.strokeStyle='#4a4b41';dc.lineWidth=7;dc.strokeRect(8,8,752,240);dc.font='900 184px monospace';dc.textAlign='center';dc.textBaseline='middle';dc.shadowColor='#ff3e1f';dc.shadowBlur=25;dc.fillStyle='#ff5834';dc.fillText(String(n).padStart(3,'0'),384,135);dc.shadowBlur=0;displayTex.needsUpdate=true}const displayTex=new THREE.CanvasTexture(displayCanvas);displayTex.colorSpace=THREE.SRGBColorSpace;drawDisplay(0);
+box(machine,1.55,.62,.12,black,0,4.28,.65,.07);const scorePlane=new THREE.Mesh(new THREE.PlaneGeometry(1.38,.42),new THREE.MeshBasicMaterial({map:displayTex}));scorePlane.position.set(0,4.28,.72);machine.add(scorePlane);
+// tiny labels and knobs
+for(let i=0;i<5;i++){const led=sphere(machine,.045,mat([0x42ff9b,0x42ff9b,0xffd057,0xff725e,0xff3d51][i],.2),-.9+i*.45,1.53,.76);led.scale.set(1,1,.3)}
+box(machine,1.28,.16,.12,red,0,1.32,.68,.045);box(machine,.18,.08,.2,gold,0,1.31,.79,.035);
+// front lower kick panel and brand plate
+box(machine,2.7,.68,.11,mat(0x111117,.27,.45),0,.91,.62,.06);box(machine,1.22,.19,.04,redBright,0,.91,.69,.035);const plate=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.14),new THREE.MeshBasicMaterial({map:textTexture('SCHLAGKRAFT',{color:'#f9e3be',size:90})}));plate.position.set(0,.91,.716);machine.add(plate);
+// foot bolts
+for(let x of [-1.4,1.4])for(let z of [-.5,.5])cyl(machine,.07,.07,.045,gold,x,.09,z,16);
+// floor soft shadow platform
+const platform=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.7,.13,64),mat(0x16131a,.58,.25));platform.position.set(0,.03,.13);platform.receiveShadow=true;platform.castShadow=true;scene.add(platform);
+// Floating glove fist animated from camera-right
+const gloveRig=new THREE.Group();scene.add(gloveRig);gloveRig.visible=false;
+const gloveRed=mat(0xd83232,.28,.05),gloveDark=mat(0x851d22,.36,.04);sphere(gloveRig,.31,gloveRed,0,0,0,[1.15,.84,.86]);sphere(gloveRig,.19,gloveRed,.23,-.15,-.03,[.9,.85,.82]);box(gloveRig,.36,.16,.4,cream,0,-.27,.02,.055);for(let i=0;i<3;i++)box(gloveRig,.3,.03,.33,gold,0,-.33+i*.04,.02,.01);
+const gloveStart=new THREE.Vector3(1.55,.9,5.4),gloveEnd=new THREE.Vector3(0,1.9,1.1);gloveRig.position.copy(gloveStart);gloveRig.rotation.set(-.3,-.25,-.6);
+// Floor markings and decorative ropes
+for(let x of [-2.5,2.5]){const post=cyl(scene,.055,.07,1.08,gold,x,.53,1.1);cyl(scene,.085,.085,.11,redBright,x,1.06,1.1);line(scene,new THREE.Vector3(x,1.02,1.1),new THREE.Vector3(x*.92,1.02,2),.025,gold)}
+// game logic
+const el=id=>document.getElementById(id);let state='idle',charge=0,pressAt=0,shots=3,total=0,best=Number(localStorage.getItem('kirmesBest')||0),lastScore=0,power=0,timer=0,flash=0,muted=true,audioCtx=null;
+el('best').textContent=String(best).padStart(3,'0');
+function audio(type){if(muted)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain);gain.connect(audioCtx.destination);const now=audioCtx.currentTime;osc.type=type==='hit'?'sawtooth':'sine';osc.frequency.setValueAtTime(type==='hit'?145:440,now);osc.frequency.exponentialRampToValueAtTime(type==='hit'?58:660,now+.22);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(type==='hit'?.16:.08,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.28);osc.start(now);osc.stop(now+.3)}catch(e){}}
+el('sound').onclick=()=>{muted=!muted;el('sound').textContent=muted?'♫':'♪';if(!muted)audio('start')};
+function updateHud(){el('shots').innerHTML=Array.from({length:3},(_,i)=>`<i class="${i<shots?'used':''}"></i>`).join('');el('status').textContent=state==='idle'?'BEREIT':state==='charging'?'AUFLADEN':state==='swing'?'SCHLAG!':state==='result'?'FERTIG':`${shots} ÜBRIG`;el('statusLabel').textContent=state==='idle'?'MÜNZEN: 3 SCHLÄGE':state==='result'?'RUNDE BEENDET':state==='charging'?'LOS BEI GOLD!':state==='swing'?'SENSOR AKTIV':'SCHLÄGE ÜBRIG';el('punch').textContent=state==='idle'?'Münze einwerfen':state==='result'?'Runde beendet':state==='charging'?'Jetzt loslassen!':'Schlag ausführen';el('punch').disabled=state==='swing'||state==='result';}
+function startGame(){shots=3;total=0;lastScore=0;power=0;el('score').innerHTML='000<span> / 999</span>';el('powerRead').textContent='—';el('result').classList.remove('show');state='ready';updateHud();el('instruction').innerHTML='<strong>Halten</strong>, Kraft aufbauen – <strong>loslassen</strong>, wenn der Ring gold leuchtet.';audio('start');setTimeout(()=>{if(state==='ready')state='ready';updateHud()},0)}
+function beginCharge(){if(state==='idle'){startGame();return}if(state==='result'||state==='swing'||state==='charging')return;if(shots<=0)return;state='charging';charge=0;pressAt=performance.now();el('chargeWrap').classList.add('active');el('punch').classList.add('holding');updateHud();}
+function release(){if(state!=='charging')return;const held=(performance.now()-pressAt)/1000;const curve=Math.max(0,1-Math.pow((held-1.12)/1.12,2));const chargeValue=Math.min(1,curve);const perfect=held>=.91&&held<=1.31;const quality=perfect?1:.76+chargeValue*.17;power=Math.round(4.2*(2.2+chargeValue*6.4)*quality);lastScore=Math.min(999,Math.round((power/36)*999));if(perfect)lastScore=Math.min(999,lastScore+Math.round(35*chargeValue));lastScore=Math.max(0,lastScore);total+=lastScore;shots--;drawDisplay(lastScore);el('score').innerHTML=String(lastScore).padStart(3,'0')+'<span> / 999</span>';el('powerRead').textContent=power.toLocaleString('de-DE');el('chargeWrap').classList.remove('active');el('punch').classList.remove('holding');state='swing';timer=0;flash=1;audio('hit');if(perfect){el('toast').textContent=lastScore>850?'UNGLAUBLICH!':'VOLLTREFFER!';el('toast').classList.add('show');setTimeout(()=>el('toast').classList.remove('show'),900)}updateHud();}
+const punch=el('punch');punch.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='idle'){startGame();beginCharge();return}if(state==='ready')beginCharge();else if(state==='charging')release()});punch.addEventListener('pointerup',e=>{if(state==='charging')release()});punch.addEventListener('pointercancel',()=>{if(state==='charging')release()});punch.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(state==='idle'){startGame();beginCharge()}else if(state==='ready')beginCharge();else if(state==='charging')release()}}});window.addEventListener('keyup',e=>{if(e.code==='Space'&&state==='charging')release()});
+// make the first click start, then a later press charges; allow simple press-hold-charge-release cycle
+el('again').onclick=()=>{state='ready';shots=3;total=0;el('score').innerHTML='000<span> / 999</span>';el('powerRead').textContent='—';drawDisplay(0);el('result').classList.remove('show');updateHud()};
+function finishRound(){state='result';if(total>best){best=total;localStorage.setItem('kirmesBest',best);el('best').textContent=String(best).padStart(3,'0')}el('resultTitle').textContent=total>2100?'KIRMES-CHAMPION!':total>1300?'STARKER SCHLÄGER!':'NOCH EIN RUNDE?';el('finalScore').textContent=String(total).padStart(3,'0');el('resultCopy').textContent=`Drei Schläge · letzter Treffer ${String(lastScore).padStart(3,'0')} Punkte. ${total>=best?'Neuer persönlicher Rekord!':'Schaffst du mehr?'}`;el('result').classList.add('show');updateHud()}
+updateHud();
+function animate(now){requestAnimationFrame(animate);const t=now*.001;
+// softly animated carnival lights
+ledMats.forEach((m,i)=>{const h=(t*.12+i/ledMats.length)%1;m.color.setHSL(h,.95,.61)});
+// bag rests on chain, swing with impact damping
+if(state==='swing'){timer+=.016;const p=Math.min(timer/.27,1);const ease=p*p*(3-2*p);gloveRig.visible=timer<.39;gloveRig.position.lerpVectors(gloveStart,gloveEnd,ease);if(timer>.22){const kick=Math.exp(-(timer-.22)*4)*.42;bagRig.rotation.x=Math.sin((timer-.22)*14)*kick;bagRig.rotation.z=Math.sin((timer-.22)*11)*kick*.55;}
+if(timer>.36){gloveRig.visible=false}if(timer>.72){state=shots>0?'ready':'result';bagRig.rotation.x*=.4;bagRig.rotation.z*=.4;updateHud();if(shots===0)setTimeout(finishRound,680)}}
+if(state!=='swing'){bagRig.rotation.x+=(0-bagRig.rotation.x)*.06;bagRig.rotation.z+=(0-bagRig.rotation.z)*.06}
+// charge pulse & ring/score light
+if(state==='charging'){charge=Math.min((now-pressAt)/1300,1);el('chargeBar').style.width=`${Math.round(charge*100)}%`;const good=now-pressAt>910&&now-pressAt<1310;el('punch').style.boxShadow=good?'0 0 28px #ffdb71, inset 0 1px #fff':'0 5px 22px #f4ad3f42, inset 0 1px #fff8';}
+else {el('punch').style.boxShadow='';}
+// subtle idle parallax and machine light breathing
+machine.rotation.y=Math.sin(t*.38)*.012;camera.position.x=Math.sin(t*.23)*.035;camera.lookAt(0,2.46,0);renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body></html>
